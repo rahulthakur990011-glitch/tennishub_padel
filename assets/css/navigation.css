@@ -1,0 +1,182 @@
+/* Reusable header and racquet mega menu */
+.nav-links {
+  position: relative;
+  overflow: visible;
+}
+.nav-links > a, .nav-item > a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  white-space: nowrap;
+  font-family: 'Barlow Condensed', Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+.nav-item {
+  position: relative;
+}
+.menu-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink, #081e57);
+  color: #fff;
+  font-size: 10px;
+  flex: 0 0 22px;
+}
+.nav-arrow {
+  font-size: 10px;
+  color: #fff;
+  transition: transform .2s;
+}
+.has-mega-menu:hover .nav-arrow, .has-mega-menu:focus-within .nav-arrow {
+  transform: rotate(180deg);
+}
+.mega-menu {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 14px);
+  width: min(850px, calc(100vw - 40px));
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 28px;
+  padding: 24px;
+  transform: translateX(-50%) translateY(10px);
+  background: #fff;
+  border: 1px solid var(--line, #d8e0ee);
+  border-radius: 8px;
+  box-shadow: 0 20px 45px rgba(6, 37, 50, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 100;
+}
+.has-mega-menu:hover .mega-menu, .has-mega-menu:focus-within .mega-menu {
+  transform: translateX(-50%);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.mega-feature {
+  padding: 20px;
+  border-radius: 6px;
+  background: var(--mist, #f5f8fb);
+  border: 1px solid var(--line, #eef2ef);
+}
+.mega-label {
+  margin: 0 0 8px;
+  color: var(--ink, #102866);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.mega-feature h3 {
+  margin: 0 0 10px;
+  color: var(--ink, #102866);
+  font-family: 'Barlow Condensed', Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.mega-feature p:not(.mega-label) {
+  color: var(--muted, #5c6980);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+.mega-menu h3 {
+  margin: 0 0 12px;
+  color: var(--ink, #102866);
+  font-family: 'Barlow Condensed', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.mega-menu a {
+  display: block;
+  padding: 6px 0;
+  color: var(--muted, #5c6980);
+  font-family: 'Barlow Condensed', Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.mega-menu a:hover {
+  color: var(--ink, #102866);
+  transform: translateX(3px);
+}
+.nav-main .logo img {
+  display: block;
+  width: auto;
+  max-height: 55px;
+}
+.search input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  outline: 0;
+  font: inherit;
+}
+
+/* Account navigation options styling */
+.account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+.account a,
+.account .bag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+.account a:hover,
+.account .bag-btn:hover {
+  color: #397672;
+}
+.account i {
+  font-size: 13px;
+  color: #081e57;
+}
+.account a:hover i,
+.account .bag-btn:hover i {
+  color: #397672;
+}
+.account b {
+  color: #839497;
+  font-weight: 400;
+  padding: 0;
+}
+
+@media(max-width:760px){
+  .mega-menu{display:none}
+  .nav-links>a,.nav-item>a{gap:5px}
+  .menu-icon{width:19px;height:19px;font-size:9px;flex-basis:19px}
+  .account { gap: 8px; font-size: 12px; }
+  .account a, .account .bag-btn { font-size: 12px; gap: 4px; }
+  .account i { font-size: 11px; }
+}
